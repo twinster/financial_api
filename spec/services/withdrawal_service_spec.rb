@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe WithdrawalService do
-  let(:user) { User.create!(email: 'a@test.com', password: 'secret123', balance_cents: 10_000) }
+  let(:user) { create(:user, balance_cents: 10_000) }
 
   it 'decrements balance and records the transaction' do
     described_class.new(user: user, amount_cents: 4_000).call

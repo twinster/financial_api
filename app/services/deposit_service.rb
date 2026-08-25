@@ -6,8 +6,7 @@ class DepositService
 
   def call
     ActiveRecord::Base.transaction do
-      user.lock!
-      transaction = Transaction.create!(to_user: user, transaction_type: 'deposit', amount_cents: amount_cents)
+      transaction = Transaction.create!(to_user: user, transaction_type: "deposit", amount_cents: amount_cents)
       user.increment!(:balance_cents, transaction.amount_cents)
       transaction
     end

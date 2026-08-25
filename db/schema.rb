@@ -23,7 +23,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_22_194707) do
     t.datetime "updated_at", null: false
     t.index ["from_user_id"], name: "index_transactions_on_from_user_id"
     t.index ["to_user_id"], name: "index_transactions_on_to_user_id"
-    t.index ["transaction_type"], name: "index_transactions_on_transaction_type"
     t.check_constraint "amount_cents > 0", name: "transactions_amount_cents_positive"
     t.check_constraint "from_user_id IS DISTINCT FROM to_user_id", name: "transactions_users_distinct"
     t.check_constraint "transaction_type::text = ANY (ARRAY['deposit'::character varying, 'withdrawal'::character varying, 'transfer'::character varying]::text[])", name: "transactions_transaction_type_known"

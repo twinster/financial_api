@@ -26,7 +26,7 @@ app has booted, which is useful as a health check.
 ## Authentication
 
 Tokens are HS256 JWTs signed with `secret_key_base` and expire **one hour** after they
-are issued. Every endpoint except `POST /users` and `POST /sessions` requires the token
+are issued. Every endpoint except `POST /api/v1/users` and `POST /api/v1/sessions` requires the token
 in an `Authorization: Bearer <token>` header; requests without a valid token get a 401.
 
 Amounts are always integer **cents** — `5000` means $50.00. There are no floats anywhere
@@ -34,21 +34,21 @@ in the money path.
 
 ## Endpoints
 
-| Method | Path           | Auth | Description                                  |
-| ------ | -------------- | ---- | -------------------------------------------- |
-| POST   | `/users`       | no   | Register a new user                          |
-| POST   | `/sessions`    | no   | Exchange credentials for a token             |
-| GET    | `/users/:id`   | yes  | Return the authenticated user and balance    |
-| POST   | `/deposit`     | yes  | Add funds to the authenticated user          |
-| POST   | `/withdrawal`  | yes  | Remove funds from the authenticated user     |
-| POST   | `/transfer`    | yes  | Move funds to another user                   |
+| Method | Path                   | Auth | Description                               |
+| ------ | ---------------------- | ---- | ----------------------------------------- |
+| POST   | `/api/v1/users`        | no   | Register a new user                       |
+| POST   | `/api/v1/sessions`     | no   | Exchange credentials for a token          |
+| GET    | `/api/v1/users/:id`    | yes  | Return the authenticated user and balance |
+| POST   | `/api/v1/deposit`      | yes  | Add funds to the authenticated user       |
+| POST   | `/api/v1/withdrawal`   | yes  | Remove funds from the authenticated user  |
+| POST   | `/api/v1/transfer`     | yes  | Move funds to another user                |
 
 ---
 
 ### Create a user
 
 ```bash
-curl -i -X POST http://localhost:3000/users \
+curl -i -X POST http://localhost:3000/api/v1/users \
   -H 'Content-Type: application/json' \
   -d '{"email":"alice@example.com","password":"secret123"}'
 ```
@@ -65,7 +65,7 @@ curl -i -X POST http://localhost:3000/users \
 ### Log in
 
 ```bash
-curl -i -X POST http://localhost:3000/sessions \
+curl -i -X POST http://localhost:3000/api/v1/sessions \
   -H 'Content-Type: application/json' \
   -d '{"email":"alice@example.com","password":"secret123"}'
 ```
@@ -80,7 +80,7 @@ curl -i -X POST http://localhost:3000/sessions \
 ### Check a balance
 
 ```bash
-curl -i http://localhost:3000/users/1 \
+curl -i http://localhost:3000/api/v1/users/1 \
   -H 'Authorization: Bearer PASTE_TOKEN_HERE'
 ```
 
@@ -91,7 +91,7 @@ curl -i http://localhost:3000/users/1 \
 ### Deposit funds
 
 ```bash
-curl -i -X POST http://localhost:3000/deposit \
+curl -i -X POST http://localhost:3000/api/v1/deposit \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer PASTE_TOKEN_HERE' \
   -d '{"amount_cents":5000}'
@@ -110,7 +110,7 @@ curl -i -X POST http://localhost:3000/deposit \
 ### Withdraw funds
 
 ```bash
-curl -i -X POST http://localhost:3000/withdrawal \
+curl -i -X POST http://localhost:3000/api/v1/withdrawal \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer PASTE_TOKEN_HERE' \
   -d '{"amount_cents":1500}'
@@ -131,7 +131,7 @@ curl -i -X POST http://localhost:3000/withdrawal \
 ### Transfer between users
 
 ```bash
-curl -i -X POST http://localhost:3000/transfer \
+curl -i -X POST http://localhost:3000/api/v1/transfer \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer PASTE_TOKEN_HERE' \
   -d '{"to_user_id":2,"amount_cents":2500}'

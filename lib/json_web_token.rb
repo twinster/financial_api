@@ -1,6 +1,6 @@
 class JsonWebToken
   SECRET_KEY = Rails.application.secret_key_base
-  ALGORITHM = 'HS256'.freeze
+  ALGORITHM = "HS256".freeze
 
   def self.encode(payload, exp = 1.hours.from_now)
     payload[:exp] = exp.to_i

@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe TransferService do
-  let(:from_user) { User.create!(email: 'from@test.com', password: 'secret123', balance_cents: 10_000) }
-  let(:to_user)   { User.create!(email: 'to@test.com', password: 'secret123', balance_cents: 0) }
+  let(:from_user) { create(:user, balance_cents: 10_000) }
+  let(:to_user)   { create(:user, balance_cents: 0) }
 
   it 'moves funds atomically' do
     described_class.new(from_user: from_user, to_user: to_user, amount_cents: 3_000).call

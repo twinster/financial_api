@@ -8,8 +8,6 @@ class CreateTransactions < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    add_index :transactions, :transaction_type
-
     add_check_constraint :transactions, 'amount_cents > 0',
                          name: 'transactions_amount_cents_positive'
     add_check_constraint :transactions, 'from_user_id IS DISTINCT FROM to_user_id',
